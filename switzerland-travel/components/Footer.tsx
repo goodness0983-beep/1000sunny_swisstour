@@ -12,7 +12,7 @@ export default function Footer() {
               Free Consultation · 免費行程諮詢
             </p>
             <h2 className="mt-3 font-display text-2xl font-semibold">
-              留下 Email，我們幫你抓行程與預算
+              留下你的資訊，我們幫你抓行程與預算
             </h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-paper/70">
               也歡迎直接加 LINE 好友，回覆速度更快，客服真人隨時可以聊行程細節。
@@ -94,7 +94,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-8 text-[11px] text-paper/40">
-          © {new Date().getFullYear()} {lineConfig.displayName} — 你的瑞士自由行規劃顧問。
+          © {new Date().getFullYear()} {tagline}。
         </p>
       </div>
     </footer>

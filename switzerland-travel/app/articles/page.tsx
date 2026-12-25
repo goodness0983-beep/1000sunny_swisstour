@@ -74,7 +74,7 @@ export default async function ArticlesPage() {
       <div className="mt-16">
         <LineCTA
           title="看文章之餘，也想直接聊聊行程？"
-          description="加入 LINE 好友，讓真人顧問幫你把想法變成一份可以出發的行程表。"
+          description="加入官方 LINE，告訴我們假期天數、同行人數與預算，我們幫你比較適合的瑞士團體行程。"
         />
       </div>
     </div>

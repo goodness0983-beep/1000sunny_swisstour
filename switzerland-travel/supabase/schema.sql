@@ -41,7 +41,9 @@ create table if not exists public.blog_articles (
   slug text unique not null,
   title text not null,
   excerpt text not null,
-  content text not null, -- 內文，段落之間請用空白行分隔
+  content text not null, -- 內文，段落之間請用空白行分隔；支援 ## 標題、連結、表格
+  h1 text, -- 頁面 H1；若空白則沿用 title
+  image_url text, -- 文章主圖，可為站內相對路徑或完整 https 網址
   tags text[] not null default '{}',
   status text not null default 'draft' check (status in ('draft', 'scheduled', 'published')),
   published_at timestamptz,

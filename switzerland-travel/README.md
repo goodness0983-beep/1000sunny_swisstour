@@ -6,8 +6,8 @@
 
 - `/` 首頁：品牌介紹 + 瑞士基本介紹 + 精選行程 + LINE CTA
 - `/guide` 瑞士旅遊懶人包：認識瑞士、最佳季節、交通攻略（Swiss Travel Pass）、預算、必去景點
-- `/itineraries` 行程總覽：目前上架 2 條真實在售行程（9天冬雪奇緣、18天純鐵道漫遊）
-- `/itineraries/[slug]` 每條行程的詳細每日規劃，內容整理自 switzerland-travel.tw 官網對應頁面
+- `/itineraries` 行程總覽：列出瑞士官網目前在架的 10／12／13／14／18 天團體行程與直客價，卡片連回官網行程頁
+- `/llms.txt` 給 AI 搜尋使用的官方行程與 LINE 入口
 - `/articles` 瑞士旅遊知識庫：Supabase 資料庫驅動，每天自動上架一篇新文章（詳見下方「SEO 文章自動上架系統」）
 - `/about` 關於我們 + LINE 資訊
 - 全站固定右下角有「加 LINE 好友」浮動按鈕，每個內容頁結尾也都有 LINE CTA 區塊
@@ -22,12 +22,12 @@
 
 ---
 
-## ⚠️ 上傳到 GitHub 時最容易出錯的地方
+## 上傳到 GitHub 時最容易出錯的地方
 
 如果你是透過 GitHub 網頁「拖曳上傳」而不是用 git 指令，**請直接把這個資料夾「裡面」的所有檔案和子資料夾**（`app/`、`components/`、`lib/`、`package.json`、`tsconfig.json` 等）**拖進 repo 根目錄**，不要連同最外層的 `switzerland-travel` 資料夾一起拖上去。
 
-- ✅ 正確：GitHub repo 首頁點開就能直接看到 `app`、`package.json`
-- ❌ 錯誤：要點進一層 `switzerland-travel/` 才看得到 `app`、`package.json`
+- 正確：GitHub repo 首頁點開就能直接看到 `app`、`package.json`
+- 錯誤：要點進一層 `switzerland-travel/` 才看得到 `app`、`package.json`
 
 如果不小心上傳成錯誤結構，導致 Vercel 出現 `Couldn't find any pages or app directory` 或 `No Next.js version detected` 的錯誤，解法是去 Vercel 專案 **Settings → Build and Deployment → Root Directory**，填入檔案實際所在的子資料夾名稱，然後 **Redeploy**。
 
@@ -68,6 +68,8 @@ npm run dev
 
 **為什麼不做成全自動 AI 寫文章？** Google 的 spam 政策明確會處理「規模化、缺乏人工把關」的內容，過度自動化反而可能被降權。這套設計讓你保留「內容品質把關」，但仍然享有「穩定更新頻率」帶來的 SEO 訊號——這是實際對排名有幫助、且風險可控的做法。如果你之後想接自己的 AI 草稿流程（例如用 Claude API 先生成草稿、人工修訂後存進資料庫），也可以直接沿用這套 `scheduled → 自動上架` 的機制。
 
+三篇跟團導流文章（自由行 vs 跟團、蜜月、預算）的改版內容放在 `scripts/update-group-tour-articles.sql`。到 Supabase Dashboard 的 SQL Editor 貼上並執行即可；腳本可重複執行，會更新 `blog_articles` 的 `title`、`h1`、`excerpt`、`content`。
+
 **啟用 Cron 前必做**：
 1. 到 Vercel 專案 **Settings → Environment Variables**，新增 `CRON_SECRET`（自己設一組隨機亂碼）。
 2. `vercel.json` 已經設定好排程（`0 1 * * *`，每天一次），推送到 GitHub 後 Vercel 會自動啟用 Cron Job（Hobby 方案每個 cron 限制為一天觸發一次，剛好符合每日發文的需求）。
@@ -104,7 +106,7 @@ npm run dev
 export const lineConfig = {
   displayName: "瑞士旅遊專賣店",
   lineId: "@switzerlandtravel",
-  addFriendUrl: "https://lin.ee/r5lfH6e",
+  addFriendUrl: "https://lin.ee/qsRxyrm",
 };
 ```
 

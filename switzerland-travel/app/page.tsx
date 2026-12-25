@@ -6,7 +6,13 @@ import { itineraries } from "@/lib/itineraries";
 import { guideSections } from "@/lib/guide";
 
 export default function HomePage() {
-  const featured = itineraries.slice(0, 3);
+  const featured = itineraries.filter((item) =>
+    [
+      "swiss-10days-railway-peaks",
+      "swiss-12days-zermatt-jungfrau-twin-stay",
+      "18days-railways",
+    ].includes(item.slug)
+  );
   const intro = guideSections[0];
 
   return (
@@ -67,7 +73,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-5xl px-5 py-16">
         <LineCTA
           title="還在猶豫要怎麼排瑞士行程嗎？"
-          description="加入 LINE 好友，直接跟真人顧問聊聊你的天數、預算與想去的地方，我們幫你量身規劃。"
+          description="加入官方 LINE，告訴我們你的假期天數、同行人數與預算，我們幫你比較適合的瑞士團體行程。"
         />
       </section>
     </>

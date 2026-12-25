@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "瑞士旅遊懶人包｜認識瑞士、最佳季節、交通與預算攻略",
   description:
-    "瑞士旅遊懶人包一次看：認識瑞士基本介紹、最佳旅遊季節、Swiss Travel Pass 交通攻略、消費預算與必去景點總覽，第一次規劃瑞士自由行必看。",
+    "瑞士旅遊懶人包一次看：認識瑞士基本介紹、最佳旅遊季節、Swiss Travel Pass 交通攻略、消費預算與必去景點總覽，第一次規劃瑞士行程必看。",
   alternates: { canonical: `${siteConfig.url}/guide` },
 };
 
@@ -21,10 +21,10 @@ export default function GuidePage() {
         瑞士旅遊懶人包
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-ink/65">
-        第一次規劃瑞士自由行，從這裡開始：認識瑞士、挑對季節、搞懂交通票券，
+        第一次規劃瑞士行程，從這裡開始：認識瑞士、挑對季節、搞懂交通票券，
         再到{" "}
         <Link href="/itineraries" className="text-rail hover:underline">
-          主打行程
+          團體行程總覽
         </Link>{" "}
         中找到適合你的安排。
       </p>
@@ -66,7 +66,7 @@ export default function GuidePage() {
       <div className="mt-16">
         <LineCTA
           title="看完懶人包，還是不知道怎麼開始？"
-          description="加入 LINE 好友，直接把你的想法告訴我們，讓真人顧問幫你把懶人包變成一份可以出發的行程表。"
+          description="加入官方 LINE，告訴我們假期天數、同行人數與預算，我們幫你比較適合的瑞士團體行程。"
         />
       </div>
     </div>

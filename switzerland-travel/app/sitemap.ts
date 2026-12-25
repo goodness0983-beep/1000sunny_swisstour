@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { getAllItinerarySlugs } from "@/lib/itineraries";
 import { getPublishedArticleSlugs } from "@/lib/blog";
 import { siteConfig } from "@/lib/seo";
 
@@ -12,12 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/about`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const itineraryRoutes: MetadataRoute.Sitemap = getAllItinerarySlugs().map((slug) => ({
-    url: `${siteConfig.url}/itineraries/${slug}`,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
   // 動態拉取 Supabase 裡已發布的知識庫文章，讓新文章能自動出現在 sitemap 裡，
   // 是幫助搜尋引擎快速發現新內容的重要訊號。
   const articleSlugs = await getPublishedArticleSlugs();
@@ -27,5 +20,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...itineraryRoutes, ...articleRoutes];
+  return [...staticRoutes, ...articleRoutes];
 }

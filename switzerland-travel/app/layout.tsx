@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingLineButton from "@/components/FloatingLineButton";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import { siteConfig, lineConfig } from "@/lib/seo";
+import { siteConfig, lineConfig, companyInfo } from "@/lib/seo";
 
 const notoSerifTC = Noto_Serif_TC({
   subsets: ["latin"],
@@ -77,6 +77,15 @@ export default function RootLayout({
     name: lineConfig.displayName,
     url: siteConfig.url,
     description: siteConfig.description,
+    logo: `${siteConfig.url}/logo.png`,
+    image: `${siteConfig.url}/logo.png`,
+    telephone: companyInfo.bookingPhone,
+    email: companyInfo.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: companyInfo.address,
+      addressCountry: "TW",
+    },
     sameAs: [lineConfig.addFriendUrl],
     areaServed: "Switzerland",
   };

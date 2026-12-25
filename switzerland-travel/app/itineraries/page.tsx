@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ItineraryCard from "@/components/ItineraryCard";
 import LineCTA from "@/components/LineCTA";
 import { itineraries } from "@/lib/itineraries";
-import { siteConfig } from "@/lib/seo";
+import { officialJourneyUrl, siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "瑞士旅遊行程總覽｜9天冬雪奇緣、18天純鐵道深度之旅",
+  title: "瑞士旅遊行程總覽｜10天、12天、13天、14天、18天團體行程與直客價",
   description:
-    "瑞士旅遊行程總覽：9天冬雪奇緣超值團（NT$86,800元起）與18天瑞士純鐵道漫遊（NT$258,000元起），也可加 LINE 免費諮詢客製化調整。",
+    "瑞士旅遊行程總覽：列出 10 天、12 天、13 天、14 天與 18 天瑞士團體行程與直客價，並連回瑞士官網各行程頁。",
   alternates: { canonical: `${siteConfig.url}/itineraries` },
 };
 
@@ -21,8 +21,17 @@ export default function ItinerariesPage() {
         瑞士旅遊行程總覽
       </h1>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/65">
-        目前主打 2 條行程：小資首遊族最愛的 9 天冬雪奇緣，以及深度玩家專屬的 18 天純鐵道漫遊。每條行程都可以依照你的天數、預算與同行人數客製化調整，
-        點進去看看哪一條最對味。
+        目前可報名的瑞士團體行程有 10 天、12 天、13 天、14 天與 18 天。以下直客價依出發日期不同，實際出發日與價格以瑞士官網行程頁為準。
+        想一次比較全部天數，也可以直接看
+        <a
+          href={officialJourneyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-rail hover:underline"
+        >
+          瑞士官網行程總覽
+        </a>
+        。
       </p>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -33,8 +42,8 @@ export default function ItinerariesPage() {
 
       <div className="mt-16">
         <LineCTA
-          title="這 2 條都不完全符合你的想法？"
-          description="沒關係，加 LINE 好友直接跟我們說你的天數與偏好，我們可以在這些行程基礎上幫你客製化調整。"
+          title="還不確定要看哪一團？"
+          description="加官方 LINE，告訴我們你的假期天數、同行人數與預算，我們幫你比較適合的瑞士團體行程。"
         />
       </div>
     </div>

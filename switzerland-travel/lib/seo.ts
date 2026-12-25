@@ -1,8 +1,8 @@
 export const siteConfig = {
-  name: "瑞士旅遊專賣店｜瑞士旅遊懶人包與行程規劃",
+  name: "瑞士旅遊專賣店｜瑞士團體旅遊與行程規劃",
   shortName: "瑞士旅遊專賣店",
   description:
-    "瑞士旅遊懶人包：從認識瑞士、最佳旅遊季節、交通攻略，到9天冬雪奇緣、18天純鐵道深度之旅，加入 LINE 好友即可免費諮詢客製化瑞士自由行行程。",
+    "瑞士旅遊專賣店整理 10 天、12 天、13 天、14 天與 18 天瑞士團體行程與直客價，並提供交通、季節與預算說明。加入官方 LINE 即可詢問出發日與適合的團體行程。",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://switzerland-travel.vercel.app",
   locale: "zh_TW",
   keywords: [
@@ -15,7 +15,7 @@ export const siteConfig = {
     "瑞士旅行團",
     "瑞士鐵道旅遊",
     "瑞士旅遊推薦",
-    "瑞士9天",
+    "瑞士團體旅遊",
     "瑞士18天",
   ],
 };
@@ -23,14 +23,17 @@ export const siteConfig = {
 export const lineConfig = {
   displayName: "瑞士旅遊專賣店",
   lineId: "@switzerlandtravel",
-  addFriendUrl: "https://lin.ee/r5lfH6e",
+  addFriendUrl: "https://lin.ee/qsRxyrm",
 };
 
+export const officialJourneyUrl = "https://switzerland-travel.tw/journey/";
+
 // 品牌標語，用於 Footer／Header 等需要簡短介紹的地方
-export const tagline = "瑞士旅遊專賣，從景點到體驗都專精。";
+export const tagline = "千陽號旅行社｜瑞士團體旅遊專賣店";
 
 // Footer 快速連結（僅連到外部既有頁面，不在本站另外建立內容）
 export const footerLinks = [
+  { label: "瑞士團體行程總覽", href: officialJourneyUrl },
   { label: "匯率查詢", href: "https://rate.bot.com.tw/xrt?Lang=zh-tw&redirect=true" },
   {
     label: "天氣查詢",
@@ -44,11 +47,11 @@ export const footerLinks = [
 export const companyInfo = {
   agentName: "鄧涵榛 (小榛)",
   agentTitle: "熱情服務專員",
-  bookingPhone: "(02)7742-0417",
-  bookingPhoneHref: "0277420417",
+  bookingPhone: "02-77420416",
+  bookingPhoneHref: "0277420416",
   companyName: "千陽號旅行社有限公司中山分公司",
   companyType: "甲種旅行社",
-  address: "台北市中山區民生東路一段13號3樓",
+  address: "台北市中山區民生東路一段13號8樓",
   representative: "李榮朋",
   travelBureauNo: "868201",
   qualityAssuranceNo: "北2690號",
@@ -57,3 +60,20 @@ export const companyInfo = {
   fax: "02-2521-0349",
   email: "tour@1000sunnytour.com.tw",
 };
+
+/**
+ * 將文章圖片轉成絕對網址。
+ * 已是 http(s) 的網址直接使用，避免再拼接網站 origin 造成兩個網址黏在一起。
+ */
+export function toAbsoluteImageUrl(
+  image: string | null | undefined,
+  siteUrl: string = siteConfig.url
+): string | undefined {
+  if (!image) return undefined;
+  const trimmed = image.trim();
+  if (!trimmed) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith("//")) return `https:${trimmed}`;
+  const origin = siteUrl.replace(/\/$/, "");
+  return trimmed.startsWith("/") ? `${origin}${trimmed}` : `${origin}/${trimmed}`;
+}
