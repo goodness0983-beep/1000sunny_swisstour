@@ -40,6 +40,8 @@ cp .env.example .env.local   # 填入你的 Supabase 專案資訊
 npm run dev
 ```
 
+`npm run build` 會在 `next/font/google` 偶發下載失敗時自動重試同一套正式建置，字型與版面不變。
+
 開啟 http://localhost:3000
 
 ## 設定 Supabase
