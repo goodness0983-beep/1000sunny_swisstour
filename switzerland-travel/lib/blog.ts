@@ -1,20 +1,36 @@
 import { getSupabaseServerClient } from "./supabase";
+import { getLocalArticleImage } from "./article-images";
+import { fallbackArticles } from "./article-fallback";
 
 export type BlogArticle = {
   slug: string;
   title: string;
   excerpt: string;
-  content: string; // 以雙換行分段的純文字／簡易 markdown
+  content: string;
   tags: string[];
   published_at: string;
   h1?: string | null;
   image_url?: string | null;
   cover_image?: string | null;
   featured_image?: string | null;
+  image?: string | null;
 };
 
-const BASE_COLUMNS = "slug, title, excerpt, content, tags, published_at";
-const EXTENDED_COLUMNS = `${BASE_COLUMNS}, h1, image_url, cover_image, featured_image`;
+function pickImage(row: Record<string, unknown>): string | null {
+  const candidates = [
+    row.image_url,
+    row.cover_image,
+    row.featured_image,
+    row.image,
+    row.thumbnail,
+    row.hero_image,
+    row.og_image,
+  ];
+  for (const value of candidates) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return null;
+}
 
 function normalizeArticle(row: Record<string, unknown>): BlogArticle {
   return {
@@ -25,9 +41,10 @@ function normalizeArticle(row: Record<string, unknown>): BlogArticle {
     tags: Array.isArray(row.tags) ? (row.tags as string[]) : [],
     published_at: String(row.published_at ?? ""),
     h1: (row.h1 as string | null | undefined) ?? null,
-    image_url: (row.image_url as string | null | undefined) ?? null,
+    image_url: pickImage(row),
     cover_image: (row.cover_image as string | null | undefined) ?? null,
     featured_image: (row.featured_image as string | null | undefined) ?? null,
+    image: (row.image as string | null | undefined) ?? null,
   };
 }
 
@@ -36,6 +53,8 @@ export function getArticleImage(article: BlogArticle): string | undefined {
     article.image_url ||
     article.cover_image ||
     article.featured_image ||
+    article.image ||
+    getLocalArticleImage(article.slug) ||
     undefined
   );
 }
@@ -44,74 +63,71 @@ export function getArticleHeading(article: BlogArticle): string {
   return article.h1?.trim() || article.title;
 }
 
-/**
- * 取得所有已發布文章（依發布時間新到舊）。
- * 若 Supabase 尚未設定或資料表不存在，回傳空陣列而不是丟出例外，
- * 讓 /articles 頁面在還沒接好資料庫之前也能正常顯示「尚無文章」的空狀態。
- */
-export async function getPublishedArticles(): Promise<BlogArticle[]> {
+async function fetchPublishedRows(): Promise<Record<string, unknown>[]> {
   const supabase = getSupabaseServerClient();
   if (!supabase) return [];
 
-  const extended = await supabase
+  const full = await supabase
     .from("blog_articles")
-    .select(EXTENDED_COLUMNS)
+    .select("*")
     .eq("status", "published")
     .order("published_at", { ascending: false });
 
-  if (!extended.error && extended.data) {
-    return extended.data.map((row) => normalizeArticle(row as Record<string, unknown>));
+  if (!full.error && full.data) {
+    return full.data as Record<string, unknown>[];
   }
 
-  const { data, error } = await supabase
+  const fallback = await supabase
     .from("blog_articles")
-    .select(BASE_COLUMNS)
+    .select("slug, title, excerpt, content, tags, published_at")
     .eq("status", "published")
     .order("published_at", { ascending: false });
 
-  if (error || !data) return [];
-  return data.map((row) => normalizeArticle(row as Record<string, unknown>));
+  if (fallback.error || !fallback.data) return [];
+  return fallback.data as Record<string, unknown>[];
+}
+
+export async function getPublishedArticles(): Promise<BlogArticle[]> {
+  const rows = await fetchPublishedRows();
+  if (rows.length > 0) return rows.map(normalizeArticle);
+  return fallbackArticles;
 }
 
 export async function getBlogArticleBySlug(
   slug: string
 ): Promise<BlogArticle | null> {
   const supabase = getSupabaseServerClient();
-  if (!supabase) return null;
-
-  const extended = await supabase
-    .from("blog_articles")
-    .select(EXTENDED_COLUMNS)
-    .eq("status", "published")
-    .eq("slug", slug)
-    .maybeSingle();
-
-  if (!extended.error && extended.data) {
-    return normalizeArticle(extended.data as Record<string, unknown>);
+  if (!supabase) {
+    return fallbackArticles.find((article) => article.slug === slug) ?? null;
   }
 
-  const { data, error } = await supabase
+  const full = await supabase
     .from("blog_articles")
-    .select(BASE_COLUMNS)
+    .select("*")
     .eq("status", "published")
     .eq("slug", slug)
     .maybeSingle();
 
-  if (error || !data) return null;
-  return normalizeArticle(data as Record<string, unknown>);
+  if (!full.error && full.data) {
+    return normalizeArticle(full.data as Record<string, unknown>);
+  }
+
+  const fallback = await supabase
+    .from("blog_articles")
+    .select("slug, title, excerpt, content, tags, published_at")
+    .eq("status", "published")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (fallback.error || !fallback.data) {
+    return fallbackArticles.find((article) => article.slug === slug) ?? null;
+  }
+  return normalizeArticle(fallback.data as Record<string, unknown>);
 }
 
 export async function getPublishedArticleSlugs(): Promise<string[]> {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) return [];
-
-  const { data, error } = await supabase
-    .from("blog_articles")
-    .select("slug")
-    .eq("status", "published");
-
-  if (error || !data) return [];
-  return data.map((row) => row.slug as string);
+  const articles = await getPublishedArticles();
+  return articles.map((article) => article.slug);
 }
 
 export async function getRelatedArticles(

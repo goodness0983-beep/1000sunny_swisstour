@@ -8,8 +8,10 @@ import {
   getPublishedArticleSlugs,
   getRelatedArticles,
 } from "@/lib/blog";
+import Image from "next/image";
 import LineCTA from "@/components/LineCTA";
 import ArticleMarkdown from "@/components/ArticleMarkdown";
+import ArticleCard from "@/components/ArticleCard";
 import { siteConfig, toAbsoluteImageUrl } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -95,12 +97,25 @@ export default async function BlogArticlePage({
       </nav>
 
       <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-glacier">
-        {new Date(article.published_at).toLocaleDateString("zh-TW")}
+        {article.published_at.slice(0, 10).replace(/-/g, "/")}
         {article.tags.length > 0 ? ` · ${article.tags.join(" · ")}` : ""}
       </p>
       <h1 className="mt-2 font-display text-3xl font-semibold leading-snug text-ink sm:text-4xl">
         {heading}
       </h1>
+
+      {image && (
+        <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-md border border-stone/60 bg-stone/20">
+          <Image
+            src={image}
+            alt={heading}
+            fill
+            priority
+            sizes="(min-width: 672px) 672px, 100vw"
+            className="object-contain"
+          />
+        </div>
+      )}
 
       <ArticleMarkdown content={article.content} />
 
@@ -110,18 +125,9 @@ export default async function BlogArticlePage({
             Related Articles
           </p>
           <h2 className="mt-2 font-display text-xl font-semibold text-ink">相關文章</h2>
-          <div className="mt-6 grid gap-4">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {related.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/articles/${item.slug}`}
-                className="focus-ring block border border-stone/60 bg-white/50 p-4 hover:border-rail"
-              >
-                <p className="font-display text-base font-semibold text-ink">{item.title}</p>
-                <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-ink/65">
-                  {item.excerpt}
-                </p>
-              </Link>
+              <ArticleCard key={item.slug} article={item} />
             ))}
           </div>
         </section>

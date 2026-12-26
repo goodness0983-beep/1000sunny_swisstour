@@ -1,11 +1,18 @@
 import Link from "next/link";
+import Image from "next/image";
 import Hero from "@/components/Hero";
 import ItineraryCard from "@/components/ItineraryCard";
 import LineCTA from "@/components/LineCTA";
+import ArticleCard from "@/components/ArticleCard";
+import VideoPlayer from "@/components/VideoPlayer";
 import { itineraries } from "@/lib/itineraries";
 import { guideSections } from "@/lib/guide";
+import { getPublishedArticles } from "@/lib/blog";
+import { homeVideos } from "@/lib/videos";
 
-export default function HomePage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
   const featured = itineraries.filter((item) =>
     [
       "swiss-10days-railway-peaks",
@@ -14,12 +21,12 @@ export default function HomePage() {
     ].includes(item.slug)
   );
   const intro = guideSections[0];
+  const articles = (await getPublishedArticles()).slice(0, 3);
 
   return (
     <>
       <Hero />
 
-      {/* 認識瑞士：導流到 /guide 的精簡介紹，兼顧首頁 SEO 內容深度 */}
       <section className="mx-auto max-w-5xl px-5 py-16">
         <p className="font-mono text-[11px] uppercase tracking-widest text-glacier">
           About Switzerland
@@ -27,6 +34,15 @@ export default function HomePage() {
         <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
           {intro.title}
         </h2>
+        <div className="mt-6 overflow-hidden rounded-md border border-stone/60">
+          <Image
+            src="/images/home/hero.webp"
+            alt="瑞士高山與湖泊風景"
+            width={1200}
+            height={630}
+            className="h-auto w-full object-cover"
+          />
+        </div>
         <div className="mt-4 max-w-3xl space-y-4">
           {intro.paragraphs.slice(0, 2).map((p, i) => (
             <p key={i} className="text-[15px] leading-8 text-ink/80">
@@ -42,7 +58,6 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* 精選行程 */}
       <section className="border-t border-stone/60 bg-white/40 py-16">
         <div className="mx-auto max-w-5xl px-5">
           <div className="flex items-end justify-between gap-4">
@@ -69,7 +84,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 主要 CTA 區塊 */}
+      {articles.length > 0 && (
+        <section className="mx-auto max-w-5xl px-5 py-16">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="font-display text-2xl font-semibold text-ink">瑞士旅遊知識庫</h2>
+            <Link href="/articles" className="font-mono text-[12px] text-rail hover:underline">
+              查看全部文章 →
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <ArticleCard key={article.slug} article={article} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="border-t border-stone/60 bg-white/40 py-16">
+        <div className="mx-auto max-w-5xl px-5">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="font-display text-2xl font-semibold text-ink">精選旅遊影片</h2>
+            <Link href="/videos" className="font-mono text-[12px] text-rail hover:underline">
+              查看全部影片 →
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {homeVideos.map((video) => (
+              <article key={video.id}>
+                <VideoPlayer id={video.id} title={video.title} />
+                <h3 className="mt-3 font-display text-base font-semibold text-ink">{video.title}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-5xl px-5 py-16">
         <LineCTA
           title="還在猶豫要怎麼排瑞士行程嗎？"

@@ -51,6 +51,18 @@ export default function Footer() {
           aria-label="常用連結"
           className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-paper/10 pt-6 font-mono text-[12px] text-paper/60"
         >
+          <a href="/travel-info" className="focus-ring hover:text-paper">
+            實用資訊：匯率／天氣／官方資源
+          </a>
+          <a href="/videos" className="focus-ring hover:text-paper">
+            旅遊影片
+          </a>
+          <a href="/reviews" className="focus-ring hover:text-paper">
+            旅客評價
+          </a>
+          <a href="/gallery" className="focus-ring hover:text-paper">
+            旅客照片集
+          </a>
           {footerLinks.map((link) => (
             <a
               key={link.href}

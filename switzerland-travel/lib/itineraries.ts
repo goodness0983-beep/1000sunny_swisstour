@@ -1,4 +1,5 @@
 import { officialTours, type OfficialTour } from "./official-tours";
+import { legacyItineraryDetails } from "./legacy-itineraries";
 
 export type ItineraryDay = {
   day: number;
@@ -16,6 +17,7 @@ export type Itinerary = {
   suitFor: string;
   priceFrom: string;
   sourceUrl: string;
+  image?: string;
   schedule: ItineraryDay[];
 };
 
@@ -39,19 +41,20 @@ function tourToItinerary(tour: OfficialTour): Itinerary {
 export const itineraries: Itinerary[] = officialTours.map(tourToItinerary);
 
 export function getItineraryBySlug(slug: string): Itinerary | undefined {
-  return itineraries.find((i) => i.slug === slug);
+  return (
+    legacyItineraryDetails.find((i) => i.slug === slug) ||
+    itineraries.find((i) => i.slug === slug)
+  );
 }
 
 export function getAllItinerarySlugs(): string[] {
-  return itineraries.map((i) => i.slug);
+  return [
+    ...legacyItineraryDetails.map((i) => i.slug),
+    ...itineraries.map((i) => i.slug),
+  ];
 }
 
-// 舊站內行程網址導向對應官網頁或本站行程總覽，避免繼續露出已下架內容。
+// 已下架的舊行程網址導回行程總覽，避免繼續露出該內容。
 export const legacyItineraryRedirects: Record<string, string> = {
   "9days-swisswinter": "/itineraries",
-  "12days-classic-switzerland":
-    "https://switzerland-travel.tw/journey/12days/swiss-12days-aescher-classic-rail/",
-  "14days-six-hikes-grand-tour":
-    "https://switzerland-travel.tw/journey/14days/swiss-14days-pure-hiking/",
-  "18days-railways": "https://switzerland-travel.tw/journey/18days/18days-railways/",
 };

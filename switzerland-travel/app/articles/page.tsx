@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LineCTA from "@/components/LineCTA";
+import ArticleCard from "@/components/ArticleCard";
+import { articleCategories } from "@/lib/article-categories";
 import { getPublishedArticles } from "@/lib/blog";
 import { siteConfig } from "@/lib/seo";
 
-// 每小時重新驗證一次，新文章上架後最多 1 小時內會反映在列表頁，
-// 同時仍享有靜態頁面的載入速度與 SEO 效益。
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default async function ArticlesPage() {
   const articles = await getPublishedArticles();
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
+    <div className="mx-auto max-w-5xl px-5 py-16">
       <p className="font-mono text-[11px] uppercase tracking-widest text-glacier">
         Knowledge Base
       </p>
@@ -35,39 +35,48 @@ export default async function ArticlesPage() {
         一起閱讀。
       </p>
 
+      <nav aria-label="文章分類" className="mt-8 flex flex-wrap gap-2">
+        {articleCategories.map((category) => (
+          <Link
+            key={category.slug}
+            href={`/articles/category/${category.slug}`}
+            className="focus-ring rounded-full border border-stone/60 px-3 py-1.5 font-mono text-[11px] text-ink/60 hover:border-rail hover:text-rail"
+          >
+            {category.title}
+          </Link>
+        ))}
+      </nav>
+
       {articles.length === 0 ? (
         <div className="mt-12 rounded-md border border-dashed border-stone/60 p-8 text-center">
-          <p className="text-sm text-ink/60">
-            知識庫文章準備中，很快就會開始每日更新。
-          </p>
-          <p className="mt-1 text-[12px] text-ink/40">
-            想先了解瑞士旅遊，可以看看{" "}
-            <Link href="/guide" className="text-rail hover:underline">
-              瑞士旅遊懶人包
-            </Link>
-            。
-          </p>
+          <p className="text-sm text-ink/60">知識庫文章準備中，很快就會開始每日更新。</p>
         </div>
       ) : (
-        <div className="mt-10 space-y-5">
-          {articles.map((article) => (
-            <Link
-              key={article.slug}
-              href={`/articles/${article.slug}`}
-              className="focus-ring group block border border-stone/60 bg-white/50 p-5 transition-colors hover:border-rail"
-            >
-              <p className="font-mono text-[11px] uppercase tracking-widest text-glacier">
-                {new Date(article.published_at).toLocaleDateString("zh-TW")}
-                {article.tags.length > 0 ? ` · ${article.tags.join(" · ")}` : ""}
-              </p>
-              <h2 className="mt-2 font-display text-lg font-semibold text-ink group-hover:text-rail">
-                {article.title}
-              </h2>
-              <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-ink/65">
-                {article.excerpt}
-              </p>
-            </Link>
-          ))}
+        <div className="mt-10 space-y-14">
+          {articleCategories.map((category) => {
+            const grouped = category.articleSlugs
+              .map((slug) => articles.find((article) => article.slug === slug))
+              .filter((article): article is NonNullable<typeof article> => Boolean(article));
+            if (grouped.length === 0) return null;
+            return (
+              <section key={category.slug}>
+                <div className="flex items-end justify-between gap-4">
+                  <h2 className="font-display text-2xl font-semibold text-ink">{category.title}</h2>
+                  <Link
+                    href={`/articles/category/${category.slug}`}
+                    className="font-mono text-[12px] text-rail hover:underline"
+                  >
+                    查看分類
+                  </Link>
+                </div>
+                <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {grouped.map((article) => (
+                    <ArticleCard key={article.slug} article={article} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
 
