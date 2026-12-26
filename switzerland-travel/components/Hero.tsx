@@ -16,7 +16,7 @@ export default function Hero() {
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/70">
           阿爾卑斯山、湖光小鎮、準點的登山鐵路——瑞士旅遊的第一步，先搞懂季節、交通與預算，
-          再從我們主打的 9 天與 18 天行程中，找到最適合你的瑞士自由行安排。
+          再從 10 天、12 天、13 天、14 天與 18 天團體行程中，找到適合你的瑞士玩法。
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-import { getAllItinerarySlugs } from "@/lib/itineraries";
 import { getPublishedArticleSlugs } from "@/lib/blog";
+import { articleCategories } from "@/lib/article-categories";
+import { legacyItineraryDetails } from "@/lib/legacy-itineraries";
 import { siteConfig } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -9,23 +10,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/guide`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteConfig.url}/itineraries`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/articles`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${siteConfig.url}/travel-info`, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${siteConfig.url}/videos`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteConfig.url}/gallery`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteConfig.url}/reviews`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteConfig.url}/about`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const itineraryRoutes: MetadataRoute.Sitemap = getAllItinerarySlugs().map((slug) => ({
-    url: `${siteConfig.url}/itineraries/${slug}`,
+  const itineraryRoutes: MetadataRoute.Sitemap = legacyItineraryDetails.map((item) => ({
+    url: `${siteConfig.url}/itineraries/${item.slug}`,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  // 動態拉取 Supabase 裡已發布的知識庫文章，讓新文章能自動出現在 sitemap 裡，
-  // 是幫助搜尋引擎快速發現新內容的重要訊號。
-  const articleSlugs = await getPublishedArticleSlugs();
+  const categoryRoutes: MetadataRoute.Sitemap = articleCategories.map((category) => ({
+    url: `${siteConfig.url}/articles/category/${category.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  let articleSlugs: string[] = [];
+  try {
+    articleSlugs = await getPublishedArticleSlugs();
+  } catch {
+    articleSlugs = [];
+  }
   const articleRoutes: MetadataRoute.Sitemap = articleSlugs.map((slug) => ({
     url: `${siteConfig.url}/articles/${slug}`,
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...itineraryRoutes, ...articleRoutes];
+  return [
+    ...staticRoutes,
+    ...itineraryRoutes,
+    ...categoryRoutes,
+    ...articleRoutes,
+  ];
 }

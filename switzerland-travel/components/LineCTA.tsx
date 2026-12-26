@@ -2,8 +2,8 @@ import { lineConfig } from "@/lib/seo";
 import LineIcon from "./LineIcon";
 
 export default function LineCTA({
-  title = "想客製化屬於你的瑞士行程嗎？",
-  description = "加入 LINE 好友，告訴我們你的天數、預算與偏好，專人幫你規劃最適合的瑞士旅遊行程。",
+  title = "想比較瑞士團體行程與直客價嗎？",
+  description = "加入官方 LINE，告訴我們你的假期天數、同行人數與預算，我們幫你看看哪一團比較適合。",
   compact = false,
 }: {
   title?: string;
