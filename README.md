@@ -24,7 +24,13 @@
 
 ## 專案目錄
 
-Next.js 應用程式放在這個 repo 的根目錄。打開 repo 首頁就能直接看到 `app/`、`package.json`、`tsconfig.json`。Vercel 專案的 Root Directory 維持 `/` 即可偵測 Next.js 並完成建置。
+Next.js 應用程式的正式位置是這個 repo 的根目錄。打開 repo 首頁就能直接看到 `app/`、`package.json`、`tsconfig.json`。Vercel 專案 `1000sunny-swisstour` 的 Root Directory 維持 `/` 即可偵測 Next.js 並完成建置。
+
+`switzerland-travel/` 保留一份相同內容，給 Root Directory 仍設為 `switzerland-travel` 的 Vercel 專案使用。修改網站後請在 repo 根目錄執行：
+
+```bash
+bash scripts/sync-switzerland-travel-copy.sh
+```
 
 ## 本機開發
 
