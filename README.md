@@ -22,14 +22,9 @@
 
 ---
 
-## 上傳到 GitHub 時最容易出錯的地方
+## 專案目錄
 
-如果你是透過 GitHub 網頁「拖曳上傳」而不是用 git 指令，**請直接把這個資料夾「裡面」的所有檔案和子資料夾**（`app/`、`components/`、`lib/`、`package.json`、`tsconfig.json` 等）**拖進 repo 根目錄**，不要連同最外層的 `switzerland-travel` 資料夾一起拖上去。
-
-- 正確：GitHub repo 首頁點開就能直接看到 `app`、`package.json`
-- 錯誤：要點進一層 `switzerland-travel/` 才看得到 `app`、`package.json`
-
-如果不小心上傳成錯誤結構，導致 Vercel 出現 `Couldn't find any pages or app directory` 或 `No Next.js version detected` 的錯誤，解法是去 Vercel 專案 **Settings → Build and Deployment → Root Directory**，填入檔案實際所在的子資料夾名稱，然後 **Redeploy**。
+Next.js 應用程式放在這個 repo 的根目錄。打開 repo 首頁就能直接看到 `app/`、`package.json`、`tsconfig.json`。Vercel 專案的 Root Directory 維持 `/` 即可偵測 Next.js 並完成建置。
 
 ## 本機開發
 
@@ -52,7 +47,7 @@ npm run dev
 
 ## 部署到 Vercel
 
-1. 建立一個新的 GitHub repo，把這個專案的**所有檔案**（不要多包一層資料夾）推上去。
+1. 建立一個新的 GitHub repo，把這個專案根目錄的所有檔案推上去。
 2. 到 [vercel.com/new](https://vercel.com/new) → **Import Git Repository** → 選擇這個 repo，Vercel 會自動偵測為 Next.js 專案。
 3. 在 **Environment Variables** 設定頁，加入 `.env.example` 中列出的四組變數（`NEXT_PUBLIC_SITE_URL` 填正式網域）。
 4. 點擊 **Deploy**。
