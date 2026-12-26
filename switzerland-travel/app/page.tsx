@@ -10,7 +10,7 @@ import { guideSections } from "@/lib/guide";
 import { getPublishedArticles } from "@/lib/blog";
 import { homeVideos } from "@/lib/videos";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const featured = itineraries.filter((item) =>

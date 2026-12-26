@@ -5,7 +5,6 @@ import {
   getArticleHeading,
   getArticleImage,
   getBlogArticleBySlug,
-  getPublishedArticleSlugs,
   getRelatedArticles,
 } from "@/lib/blog";
 import Image from "next/image";
@@ -14,12 +13,7 @@ import ArticleMarkdown from "@/components/ArticleMarkdown";
 import ArticleCard from "@/components/ArticleCard";
 import { siteConfig, toAbsoluteImageUrl } from "@/lib/seo";
 
-export const revalidate = 3600;
-
-export async function generateStaticParams() {
-  const slugs = await getPublishedArticleSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

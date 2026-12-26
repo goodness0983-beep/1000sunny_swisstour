@@ -3,18 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleCard from "@/components/ArticleCard";
 import LineCTA from "@/components/LineCTA";
-import {
-  articleCategories,
-  getArticleCategory,
-} from "@/lib/article-categories";
+import { getArticleCategory } from "@/lib/article-categories";
 import { getPublishedArticles } from "@/lib/blog";
 import { siteConfig } from "@/lib/seo";
 
-export const revalidate = 3600;
-
-export function generateStaticParams() {
-  return articleCategories.map((category) => ({ slug: category.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export function generateMetadata({
   params,

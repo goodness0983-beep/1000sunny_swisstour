@@ -48,14 +48,32 @@ function normalizeArticle(row: Record<string, unknown>): BlogArticle {
   };
 }
 
+export function toSafeImageSrc(image?: string | null): string | undefined {
+  if (!image) return undefined;
+  const trimmed = image.trim();
+  if (!trimmed) return undefined;
+  if (trimmed.startsWith("/")) return trimmed;
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+    if (url.hostname === "dkhciyxxwptpyinivirx.supabase.co") return trimmed;
+    if (url.pathname.startsWith("/images/") || url.pathname === "/logo.png") {
+      return url.pathname;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
 export function getArticleImage(article: BlogArticle): string | undefined {
-  return (
+  return toSafeImageSrc(
     article.image_url ||
-    article.cover_image ||
-    article.featured_image ||
-    article.image ||
-    getLocalArticleImage(article.slug) ||
-    undefined
+      article.cover_image ||
+      article.featured_image ||
+      article.image ||
+      getLocalArticleImage(article.slug) ||
+      undefined
   );
 }
 

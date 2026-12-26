@@ -29,7 +29,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const articleSlugs = await getPublishedArticleSlugs();
+  let articleSlugs: string[] = [];
+  try {
+    articleSlugs = await getPublishedArticleSlugs();
+  } catch {
+    articleSlugs = [];
+  }
   const articleRoutes: MetadataRoute.Sitemap = articleSlugs.map((slug) => ({
     url: `${siteConfig.url}/articles/${slug}`,
     changeFrequency: "monthly",

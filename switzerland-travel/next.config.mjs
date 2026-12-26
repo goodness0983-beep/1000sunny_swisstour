@@ -7,6 +7,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "dkhciyxxwptpyinivirx.supabase.co",
       },
+      {
+        protocol: "https",
+        hostname: "1000sunny-swisstour.vercel.app",
+      },
     ],
   },
   async redirects() {

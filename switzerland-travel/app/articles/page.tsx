@@ -6,7 +6,7 @@ import { articleCategories } from "@/lib/article-categories";
 import { getPublishedArticles } from "@/lib/blog";
 import { siteConfig } from "@/lib/seo";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "瑞士旅遊知識庫｜景點、交通、文化深度文章",
